@@ -24,7 +24,7 @@ begin
  if p_total is null or p_total<0 or p_total>9007199254740991 then raise exception 'Invalid total'; end if;
  if p_hardest is not null then
    if jsonb_typeof(p_hardest) <> 'object' or jsonb_typeof(p_hardest->'stars') is distinct from 'number' or jsonb_typeof(p_hardest->'notes') is distinct from 'number' or jsonb_typeof(p_hardest->'score') is distinct from 'number' then raise exception 'Invalid hardest'; end if;
-   if (p_hardest->>'stars')::numeric not between 0 and 1000 or (p_hardest->>'notes')::numeric not between 1 and 200000 or (p_hardest->>'score')::numeric not between 0 and 1000000 then raise exception 'Invalid hardest values'; end if;
+   if (p_hardest->>'stars')::numeric not between 0 and 1000 or (p_hardest->>'notes')::numeric not between 1 and 200000 or (p_hardest->>'score')::numeric not between 800000 and 1000000 then raise exception 'Invalid hardest values'; end if;
    h:=jsonb_build_object('title',left(coalesce(p_hardest->>'title',''),140),'artist',left(coalesce(p_hardest->>'artist',''),100),'difficulty',left(coalesce(p_hardest->>'difficulty',''),100),'stars',(p_hardest->>'stars')::numeric,'notes',(p_hardest->>'notes')::integer,'score',(p_hardest->>'score')::integer,'calcVersion',20241007);
  end if;
  if p_popular is not null then
@@ -60,3 +60,6 @@ revoke all on function public.get_launcher_rankings(text) from public;
 grant execute on function public.save_launcher_profile(text,text,bigint,jsonb,jsonb) to authenticated;
 grant execute on function public.remove_launcher_profile() to authenticated;
 grant execute on function public.get_launcher_rankings(text) to anon,authenticated;
+
+-- V0.69: old clears below 80% no longer qualify. Total score and play counts are preserved.
+update public.launcher_profiles set hardest=null where hardest is not null and (hardest->>'score')::numeric < 800000;
