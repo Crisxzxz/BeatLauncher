@@ -24,8 +24,8 @@ begin
  if p_total is null or p_total<0 or p_total>9007199254740991 then raise exception 'Invalid total'; end if;
  if p_hardest is not null then
    if jsonb_typeof(p_hardest) <> 'object' or jsonb_typeof(p_hardest->'stars') is distinct from 'number' or jsonb_typeof(p_hardest->'notes') is distinct from 'number' or jsonb_typeof(p_hardest->'score') is distinct from 'number' then raise exception 'Invalid hardest'; end if;
-   if (p_hardest->>'stars')::numeric not between 1 and 30 or (p_hardest->>'notes')::numeric not between 1 and 200000 or (p_hardest->>'score')::numeric not between 0 and 1000000 then raise exception 'Invalid hardest values'; end if;
-   h:=jsonb_build_object('title',left(coalesce(p_hardest->>'title',''),140),'artist',left(coalesce(p_hardest->>'artist',''),100),'difficulty',left(coalesce(p_hardest->>'difficulty',''),100),'stars',(p_hardest->>'stars')::numeric,'notes',(p_hardest->>'notes')::integer,'score',(p_hardest->>'score')::integer);
+   if (p_hardest->>'stars')::numeric not between 0 and 1000 or (p_hardest->>'notes')::numeric not between 1 and 200000 or (p_hardest->>'score')::numeric not between 0 and 1000000 then raise exception 'Invalid hardest values'; end if;
+   h:=jsonb_build_object('title',left(coalesce(p_hardest->>'title',''),140),'artist',left(coalesce(p_hardest->>'artist',''),100),'difficulty',left(coalesce(p_hardest->>'difficulty',''),100),'stars',(p_hardest->>'stars')::numeric,'notes',(p_hardest->>'notes')::integer,'score',(p_hardest->>'score')::integer,'calcVersion',20241007);
  end if;
  if p_popular is not null then
    if jsonb_typeof(p_popular) <> 'object' or jsonb_typeof(p_popular->'count') is distinct from 'number' then raise exception 'Invalid most played'; end if;
