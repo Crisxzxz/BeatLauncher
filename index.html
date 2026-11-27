@@ -41,7 +41,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#38234c 0,transparent 55%),#10
 #progress{height:6px;background:linear-gradient(90deg,#b899ff,#ffa9cf);box-shadow:0 0 18px #b899ff88;border-radius:0 6px 6px 0}
 
 #intro{animation:none!important;display:grid!important;visibility:visible;opacity:1;pointer-events:auto;z-index:1000;background:var(--bg,#10111b)!important;transition:opacity .38s ease,visibility .38s}#intro div{animation:none}#intro.introExit{opacity:0;visibility:hidden;pointer-events:none}#intro[hidden]{display:none!important}
-</style><body><div id="intro" role="status" aria-label="Iniciando Beat Launcher"><div class="introContent"><div class="introMark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="introKicker">RHYTHM SYSTEM / 4K</div><h1>BEAT LAUNCHER</h1><small>LAUNCH THE BEAT / 4K</small><div class="introLoad" id="bootProgress50" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10"><i></i></div><span id="bootStatus50" role="status" aria-live="polite">Loading Beat Launcher…</span><span class="introVersion">V0.51 WEB</span></div></div><section id="menu"><div class="top"><small>RHYTHM / FOUR KEY</small><button id="openSettings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 3-.6 2.5-2 .9L5 5.1 3 8.6l2 1.7v2.4l-2 1.7 2 3.5 2.4-1.2 2 .9L10 20h4l.6-2.4 2-.9 2.4 1.2 2-3.5-2-1.7v-2.4l2-1.7-2-3.5-2.4 1.3-2-.9L14 3Z"/><circle cx="12" cy="11.5" r="3"/></svg><span>Ajustes</span></button></div><h1>BEAT LAUNCHER</h1><p class="muted">Selecciona una canción. Encuentra el ritmo.</p><div class="song"><small></small><h2></h2><p><span class="muted"></span></p><p id="desc" class="muted"></p><div class="settings"><select id="difficulty"><option value="lunatic">Lunatic</option><option value="hard" selected>Insane</option><option value="normal">Normal</option><option value="easy">Easy</option></select><button id="play">JUGAR →</button></div></div><p id="record" class="muted"></p><footer id="launcherVersion" aria-label="Versión 0.51 Web"><span class="versionDot"></span> BEAT LAUNCHER <b>V0.51 WEB</b></footer></section><section id="settingsPanel"><article><div class="top"><h2>Configuración</h2><button id="closeSettings">Cerrar ✕</button></div><div class="settingRow"><header><b>Velocidad de notas</b><span id="sv">570</span></header><input id="speed" type="range" min="60" max="150" step="5" value="100"><small>Cada canción tiene su velocidad automática. El porcentaje ajusta la caída, sin cambiar la música ni el chart.</small></div><div class="settingRow"><header><b>Volumen de música</b><span id="vv"></span></header><input id="vol" type="range" min="0" max="1" step=".05" value=".8"></div><div class="settingRow"><header><b>Sonido Perfect</b><span id="hv"></span></header><input id="hitVol" type="range" min="0" max="1" step=".05" value=".35"></div><div class="settingRow"><header><b>Sincronización (ms)</b></header><input id="offset" type="number" min="-300" max="300" value="0"><small>Compensa el retraso del audio o pantalla.</small></div><div class="settingRow"><header><b>Tamaño de notas</b><span id="nv"></span></header><input id="noteSize" type="range" min="14" max="48" value="36"></div><div class="settingRow"><header><b>Altura de la línea de golpe</b><span id="lv"></span></header><input id="linePos" type="range" min="65" max="87" value="76"></div><div class="settingRow"><header><b>Calidad gráfica</b></header><select id="renderQuality51"><option value="performance">Rendimiento</option><option value="high">Calidad alta</option></select><small>Rendimiento reduce los efectos y la resolución interna para mejorar la fluidez, sin cambiar las notas ni la precisión.</small></div><p><button id="resetSettings">Restablecer ajustes</button></p></article></section><section id="game"><canvas id="cv"></canvas><div id="progress"></div><div id="hud"><button id="pauseBtn" type="button" aria-label="Pausar partida" title="Pausar"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><rect x="5" y="3.5" width="5" height="17" rx="2" fill="currentColor"/><rect x="14" y="3.5" width="5" height="17" rx="2" fill="currentColor"/></svg></button><div id="stats"></div></div><div id="pause" role="dialog" aria-modal="true" aria-labelledby="pauseTitle"><div class="pauseCard"><div class="pauseIcon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><rect x="5" y="3.5" width="5" height="17" rx="2" fill="currentColor"/><rect x="14" y="3.5" width="5" height="17" rx="2" fill="currentColor"/></svg></div><small class="pauseEyebrow">BEAT LAUNCHER / 4K</small><h2 id="pauseTitle">En pausa</h2><p class="pauseSong"><span></span></p><div class="pauseActions"><button id="resume"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg> Continuar</button><button id="quit"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 5-7 7 7 7M3 12h17"/></svg> Volver al menú</button></div><small class="pauseFoot">Tu partida se mantiene en este punto.</small></div></div></section><section id="result"><article><small>RESULTADOS</small><div id="grade"></div><h2 id="finalscore"></h2><p id="details"></p><button id="retry">Reintentar</button> <button id="back">Canciones</button></article></section><audio id="audio" preload="auto"></audio><script>
+</style><body><div id="intro" role="status" aria-label="Iniciando Beat Launcher"><div class="introContent"><div class="introMark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="introKicker">RHYTHM SYSTEM / 4K</div><h1>BEAT LAUNCHER</h1><small>LAUNCH THE BEAT / 4K</small><div class="introLoad" id="bootProgress50" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10"><i></i></div><span id="bootStatus50" role="status" aria-live="polite">Loading Beat Launcher…</span><span class="introVersion">V0.52 WEB</span></div></div><section id="menu"><div class="top"><small>RHYTHM / FOUR KEY</small><button id="openSettings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 3-.6 2.5-2 .9L5 5.1 3 8.6l2 1.7v2.4l-2 1.7 2 3.5 2.4-1.2 2 .9L10 20h4l.6-2.4 2-.9 2.4 1.2 2-3.5-2-1.7v-2.4l2-1.7-2-3.5-2.4 1.3-2-.9L14 3Z"/><circle cx="12" cy="11.5" r="3"/></svg><span>Ajustes</span></button></div><h1>BEAT LAUNCHER</h1><p class="muted">Selecciona una canción. Encuentra el ritmo.</p><div class="song"><small></small><h2></h2><p><span class="muted"></span></p><p id="desc" class="muted"></p><div class="settings"><select id="difficulty"><option value="lunatic">Lunatic</option><option value="hard" selected>Insane</option><option value="normal">Normal</option><option value="easy">Easy</option></select><button id="play">JUGAR →</button></div></div><p id="record" class="muted"></p><footer id="launcherVersion" aria-label="Versión 0.52 Web"><span class="versionDot"></span> BEAT LAUNCHER <b>V0.52 WEB</b></footer></section><section id="settingsPanel"><article><div class="top"><h2>Configuración</h2><button id="closeSettings">Cerrar ✕</button></div><div class="settingRow"><header><b>Velocidad de notas</b><span id="sv">570</span></header><input id="speed" type="range" min="60" max="150" step="5" value="100"><small>Cada canción tiene su velocidad automática. El porcentaje ajusta la caída, sin cambiar la música ni el chart.</small></div><div class="settingRow"><header><b>Volumen de música</b><span id="vv"></span></header><input id="vol" type="range" min="0" max="1" step=".05" value=".8"></div><div class="settingRow"><header><b>Sonido Perfect</b><span id="hv"></span></header><input id="hitVol" type="range" min="0" max="1" step=".05" value=".35"></div><div class="settingRow"><header><b>Sincronización (ms)</b></header><input id="offset" type="number" min="-300" max="300" value="0"><small>Compensa el retraso del audio o pantalla.</small></div><div class="settingRow"><header><b>Tamaño de notas</b><span id="nv"></span></header><input id="noteSize" type="range" min="14" max="48" value="36"></div><div class="settingRow"><header><b>Altura de la línea de golpe</b><span id="lv"></span></header><input id="linePos" type="range" min="65" max="87" value="76"></div><div class="settingRow"><header><b>Calidad gráfica</b></header><select id="renderQuality51"><option value="performance">Rendimiento</option><option value="high">Calidad alta</option></select><small>Rendimiento reduce los efectos y la resolución interna para mejorar la fluidez, sin cambiar las notas ni la precisión.</small></div><p><button id="resetSettings">Restablecer ajustes</button></p></article></section><section id="game"><canvas id="cv"></canvas><div id="progress"></div><div id="fps52" aria-label="Frames per second">-- FPS</div><div id="hud"><button id="pauseBtn" type="button" aria-label="Pausar partida" title="Pausar"><svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><rect x="5" y="3.5" width="5" height="17" rx="2" fill="currentColor"/><rect x="14" y="3.5" width="5" height="17" rx="2" fill="currentColor"/></svg></button><div id="stats"></div></div><div id="pause" role="dialog" aria-modal="true" aria-labelledby="pauseTitle"><div class="pauseCard"><div class="pauseIcon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><rect x="5" y="3.5" width="5" height="17" rx="2" fill="currentColor"/><rect x="14" y="3.5" width="5" height="17" rx="2" fill="currentColor"/></svg></div><small class="pauseEyebrow">BEAT LAUNCHER / 4K</small><h2 id="pauseTitle">En pausa</h2><p class="pauseSong"><span></span></p><div class="pauseActions"><button id="resume"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 4.5 20 12 8 19.5Z" fill="currentColor"/></svg> Continuar</button><button id="quit"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 5-7 7 7 7M3 12h17"/></svg> Volver al menú</button></div><small class="pauseFoot">Tu partida se mantiene en este punto.</small></div></div></section><section id="result"><article><small>RESULTADOS</small><div id="grade"></div><h2 id="finalscore"></h2><p id="details"></p><button id="retry">Reintentar</button> <button id="back">Canciones</button></article></section><audio id="audio" preload="auto"></audio><script>
 let language42='en';try{if(localStorage.getItem('beat-language-v1')==='es')language42='es';}catch(e){}
 const CHART=[];const $=id=>document.getElementById(id),audio=$('audio'),c=$('cv'),ctx=c.getContext('2d');let state='menu',notes=[],idx=0,combo=0,maxCombo=0,points=0,judges=[0,0,0,0,0],feedback='',feedbackAt=0,feedbackMs=null,held=[false,false,false,false],startAt=0,lead=0,pausedAt=0,raf=0,geometry={},lastFlash=[0,0,0,0];const colors=['#a99aff','#f7a6ce','#f7a6ce','#a99aff'],keys=['d','f','j','k'];
 let menuMusicEnabled=true,perfectPreset='classic';try{const k=JSON.parse(localStorage.getItem('beat-keys-v1')||'null');if(Array.isArray(k)&&k.length===4&&new Set(k).size===4&&k.every(x=>typeof x==='string'&&x.length>0))keys.splice(0,4,...k);menuMusicEnabled=localStorage.getItem('beat-menu-music-v1')!=='false';perfectPreset=localStorage.getItem('beat-perfect-preset-v1')||'classic';}catch(e){}
@@ -52,7 +52,25 @@ const THUMB_LANES={};
 let activeSong={id:"empty-library",title:"",artist:"",genre:"",length:"0:00",duration:1,charts:{easy:[],normal:[],hard:[]}};
 function chart(){return chartFor(activeSong,$('difficulty').value);}function rawChartFor(track,mode){if(track.imported)return track.charts[mode]||track.charts[track.versions.at(-1).mode];if(mode==='lunatic')return LUNATIC_CHARTS[track.id]||[];if(track.charts)return track.charts[mode];let last=-1,run=0,lastLane=-1;return CHART.filter(([t,l])=>{let gap=t-last;if(mode==='hard'){if(gap<.105 || (l===lastLane&&gap<.20) || (run>=5&&gap<.24))return false;run=gap<.24?run+1:1;}else if(gap<(mode==='normal'?.19:.30))return false;last=t;lastLane=l;return true})}const balancedChartCache=new Map();function chartFor(track,mode){const key=track.id+'-'+mode;if(!balancedChartCache.has(key)){const map=THUMB_LANES[track.id]?.[mode];const raw=rawChartFor(track,mode);balancedChartCache.set(key,map&&Object.keys(map).length?raw.map(([t,l],i)=>[t,map[i]??l]):raw);}return balancedChartCache.get(key);}function update(){ $('desc').textContent=chart().length+' notas · '+holdCount()+' largas · '+$('difficulty').selectedOptions[0].textContent; $('sv').textContent=Math.round(Number($('speed').value))+'%';const mode=$('difficulty'),label=mode.selectedOptions[0]?.textContent||mode.value;let best=null;try{best=localStorage.getItem((activeSong.id==='hkmori'?'afterbeat-v2-':'beat-launcher-'+activeSong.id+'-')+mode.value)}catch(e){}$('record').textContent='Récord ('+label+'): '+(best!==null?Number(best).toLocaleString('en-US')+' pts':'—');}update();$('difficulty').onchange=update;$('speed').oninput=update;$('vol').oninput=()=>audio.volume=+$('vol').value;audio.volume=+$('vol').value;
 
-function resize(){const fast51=$('renderQuality51').value!=='high';const d=fast51?Math.min(devicePixelRatio||1,1.25,Math.sqrt(1600000/Math.max(1,innerWidth*innerHeight))):Math.min(devicePixelRatio||1,2);const bw=Math.max(1,Math.round(innerWidth*d)),bh=Math.max(1,Math.round(innerHeight*d));if(c.width!==bw||c.height!==bh){c.width=bw;c.height=bh;}ctx.setTransform(bw/Math.max(1,innerWidth),0,0,bh/Math.max(1,innerHeight),0,0);document.documentElement.dataset.renderQuality51=fast51?"performance":"high";let mobile=innerWidth<=600||matchMedia('(pointer:coarse)').matches,landscape=mobile&&innerWidth>innerHeight,w=landscape?Math.min(innerWidth*.68,innerHeight*1.04,420):mobile?innerWidth:Math.min(innerWidth*.94,500);const h=innerHeight,pct=Math.max(65,Math.min(87,Number($('linePos').value)||76)),bottomSpace=Math.min(70,h*.24);geometry={x:(innerWidth-w)/2,w,l:w/4,y:Math.min(h-bottomSpace,h*pct/100),h,mobile}}addEventListener('resize',resize);resize();
+let resolution52=1;
+function resize(){
+ const fast=$('renderQuality51').value!=='high';
+ const mobile=innerWidth<=600||matchMedia('(pointer:coarse)').matches,landscape=mobile&&innerWidth>innerHeight;
+ const w=landscape?Math.min(innerWidth*.68,innerHeight*1.04,420):mobile?innerWidth:Math.min(innerWidth*.94,500);
+ const h=innerHeight,x=(innerWidth-w)/2,pct=Math.max(65,Math.min(87,Number($('linePos').value)||76)),bottomSpace=Math.min(70,h*.24);
+ geometry={x,w,l:w/4,y:Math.min(h-bottomSpace,h*pct/100),h,mobile};
+ const renderWidth=fast?w:innerWidth,left=fast?x:0;
+ const scale=fast?Math.min(devicePixelRatio||1,.95,Math.sqrt(420000/Math.max(1,w*h)))*resolution52:Math.min(devicePixelRatio||1,2);
+ const bw=Math.max(1,Math.round(renderWidth*scale)),bh=Math.max(1,Math.round(h*scale));
+ if(c.width!==bw||c.height!==bh){c.width=bw;c.height=bh;}
+ c.style.setProperty('left',left+'px','important');
+ c.style.setProperty('right','auto','important');
+ c.style.setProperty('width',renderWidth+'px','important');
+ c.style.setProperty('height',h+'px','important');
+ const sx=bw/Math.max(1,renderWidth),sy=bh/Math.max(1,h);
+ ctx.setTransform(sx,0,0,sy,-left*sx,0);
+ document.documentElement.dataset.renderQuality51=fast?'performance':'high';
+}addEventListener('resize',resize);resize();
 
 let activeHolds=[null,null,null,null],holdResumeGrace=0;
 function holdEnds(){return HOLD_MAP[activeSong.id]?.[$('difficulty').value]||{};}
@@ -61,7 +79,7 @@ function timingGrade(d){return d<=.020?-1:d<=.045?0:d<=.09?1:2;}
 function completeHold(n,j,delta=null){if(!n||n.done)return;activeHolds[n.l]=null;judge(n,j,delta);}
 function releaseLane(l,cancelled=false){held[l]=false;if(state!=='playing')return;const n=activeHolds[l];if(!n)return;const d=time()-n.end;if(cancelled||d<-.15)completeHold(n,3,cancelled?null:d);else completeHold(n,Math.max(n.headGrade,timingGrade(Math.abs(d))),Math.abs(n.headDelta)>Math.abs(d)?n.headDelta:d);}
 function advanceHolds(t){for(let l=0;l<4;l++){const n=activeHolds[l];if(!n)continue;if(t>n.end+.15){completeHold(n,held[l]?Math.max(n.headGrade,2):3,t-n.end);continue;}if(!held[l]&&performance.now()>holdResumeGrace)completeHold(n,3);}}
-function start(){activeHolds.fill(null);holdResumeGrace=0;unlockSound();pointers.clear();cancelAnimationFrame(raf);audio.pause();audio.loop=false;audio.currentTime=0;const ends=holdEnds();notes=chart().map(([t,l],i)=>({t,l,end:ends[i]||0,done:false,holding:false}));idx=combo=maxCombo=points=0;judges=[0,0,0,0,0];held.fill(false);feedback='';feedbackMs=null;feedbackAt=0;lastFlash.fill(0);$('menu').style.display='none';$('result').style.display='none';$('game').style.display='block';$('pause').style.display='none';state='playing';lead=1;startAt=performance.now()+1200;resize();frame()}
+function start(){resolution52=1;activeHolds.fill(null);holdResumeGrace=0;unlockSound();pointers.clear();cancelAnimationFrame(raf);audio.pause();audio.loop=false;audio.currentTime=0;const ends=holdEnds();notes=chart().map(([t,l],i)=>({t,l,end:ends[i]||0,done:false,holding:false}));idx=combo=maxCombo=points=0;judges=[0,0,0,0,0];held.fill(false);feedback='';feedbackMs=null;feedbackAt=0;lastFlash.fill(0);$('menu').style.display='none';$('result').style.display='none';$('game').style.display='block';$('pause').style.display='none';state='playing';lead=1;startAt=performance.now()+1200;resize();frame()}
 function time(){return (lead?(performance.now()-startAt)/1000:audio.currentTime)+Number($('offset').value)/1000}function hit(l){if(state!=='playing'||held[l])return;held[l]=true;lastFlash[l]=performance.now();if(activeHolds[l])return;let t=time(),best=null,dist=.151;for(let i=idx;i<notes.length;i++){let n=notes[i];if(n.t>t+.151)break;if(!n.done&&!n.holding&&n.l===l&&Math.abs(n.t-t)<dist){best=n;dist=Math.abs(n.t-t)}}lastFlash[l]=performance.now();if(!best)return;let j=timingGrade(dist);if(best.end>best.t){best.holding=true;best.headGrade=j;best.headDelta=t-best.t;activeHolds[l]=best;feedback='HOLD';feedbackMs=null;feedbackAt=performance.now();}else judge(best,j,t-best.t)}function judge(n,j,delta=null){feedbackMs=delta===null?null:Math.round(delta*1000);n.done=true;judges[j===-1?4:j]++;if(j===3)combo=0;else{combo++;maxCombo=Math.max(combo,maxCombo);points+=j===-1?300:[300,200,100][j]}feedback=j===-1?'MARVELOUS':['PERFECT','GOOD','BAD','MISS'][j];if(j<=0)perfectSound();feedbackAt=performance.now()}
 function frame(){
 if(state!=='playing')return;
@@ -156,7 +174,7 @@ raf=requestAnimationFrame(frame)
 function rankFor(acc){return acc>=100-1e-9?'SS+':acc>=99?'SS':acc>=95?'S':acc>=90?'A':acc>=80?'B':acc>=70?'C':acc>=60?'D':'F';}function finish(){state='result';audio.pause();for(const n of activeHolds.slice())if(n&&!n.done)completeHold(n,3);while(idx<notes.length){if(!notes[idx].done)judge(notes[idx],3);idx++}let acc=points/(notes.length*300)*100,score=Math.round(acc*10000);$('game').style.display='none';$('result').style.display='grid';$('grade').textContent=rankFor(acc);$('finalscore').textContent=score.toLocaleString()+' · '+acc.toFixed(2)+'%';$('details').innerHTML='Marvelous '+judges[4]+' · Perfect '+judges[0]+' · Good '+judges[1]+'<br>Bad '+judges[2]+' · Miss '+judges[3]+'<br>Combo máximo: '+maxCombo;try{let k=(activeSong.id==='hkmori'?'afterbeat-v2-':'beat-launcher-'+activeSong.id+'-')+$('difficulty').value;localStorage.setItem(k,Math.max(score,Number(localStorage.getItem(k)||0)))}catch(e){}}function pause(){if(state!=='playing')return;state='paused';pausedAt=performance.now();audio.pause();cancelAnimationFrame(raf);held.fill(false);pointers.clear();$('pause').style.display='grid'}function resume(){if(state!=='paused')return;state='playing';holdResumeGrace=performance.now()+500;$('pause').style.display='none';if(lead)startAt+=performance.now()-pausedAt;else audio.play().catch(()=>pause());frame()}function menu(){state='menu';audio.pause();cancelAnimationFrame(raf);$('game').style.display='none';$('result').style.display='none';$('menu').style.display='block';update()}$('play').onclick=start;$('retry').onclick=start;$('back').onclick=menu;$('quit').onclick=menu;$('pauseBtn').onclick=pause;$('resume').onclick=resume;addEventListener('keydown',e=>{let k=keys.indexOf(e.key.toLowerCase());if(k>=0&&state==='playing'){e.preventDefault();if(!e.repeat||(activeHolds[k]&&!held[k]))hit(k)}if(e.key==='Escape'){if(state==='playing')pause();else if(state==='paused')resume()}});addEventListener('keyup',e=>{let k=keys.indexOf(e.key.toLowerCase());if(k>=0)releaseLane(k)});let pointers=new Map();c.addEventListener('pointerdown',e=>{let l=Math.floor((e.clientX-geometry.x)/geometry.l);if(l>=0&&l<4){pointers.set(e.pointerId,l);c.setPointerCapture(e.pointerId);hit(l)}});for(let ev of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(ev,e=>{let l=pointers.get(e.pointerId);pointers.delete(e.pointerId);if(l!==undefined&&!Array.from(pointers.values()).includes(l))releaseLane(l,ev!=='pointerup')});document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});audio.onended=()=>{if(state==='playing')finish();};
 
 let sampleBuffer42=null,samplePromise42=null;const sampleData42='';function decodeSample42(){if(!soundCtx||samplePromise42)return;samplePromise42=soundCtx.decodeAudioData(Uint8Array.from(atob(sampleData42),c=>c.charCodeAt(0)).buffer).then(b=>sampleBuffer42=b).catch(()=>{samplePromise42=null;});}let soundCtx;function unlockSound(){try{soundCtx ||= new (window.AudioContext||window.webkitAudioContext)();if(soundCtx.state==='suspended')soundCtx.resume().catch(()=>{});}catch(e){}}const PERFECT_PRESETS=[['classic','Classic','Golpe cristalino original'],['glass','Crystal','Campana de cristal'],['pop','Bubble','Burbuja suave'],['arcade','Arcade','Pulso retro'],['chime','Starlight','Dos tonos brillantes'],['wood','Wood Tap','Toque de madera'],['soft','Soft Click','Clic limpio y discreto']];
-function tone(f,to,d,amp,type='sine',delay=0){if(!soundCtx||soundCtx.state!=='running'||amp<=0)return;let t=soundCtx.currentTime+delay,o=soundCtx.createOscillator(),g=soundCtx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d*.8);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(amp,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(soundCtx.destination);o.start(t);o.stop(t+d+.005);}
+function tone(f,to,d,amp,type='sine',delay=0){if(!soundCtx||soundCtx.state!=='running'||amp<=0)return;let t=soundCtx.currentTime+delay,o=soundCtx.createOscillator(),g=soundCtx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d*.8);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(amp,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(soundCtx.destination);o.onended=()=>{o.disconnect();g.disconnect();};o.start(t);o.stop(t+d+.005);}
 function perfectSound(preset=perfectPreset){const v=Number($('hitVol').value)*.17;switch(preset){case 'sample42':if(sampleBuffer42&&soundCtx){const source=soundCtx.createBufferSource(),gain=soundCtx.createGain();source.buffer=sampleBuffer42;gain.gain.value=Number($('hitVol').value)*.75;source.connect(gain);gain.connect(soundCtx.destination);source.start();}else{decodeSample42();tone(1300,850,.065,v);}break;case 'glass':tone(1760,1750,.13,v*.65);tone(2637,2600,.075,v*.32);break;case 'pop':tone(430,1150,.08,v,'sine');break;case 'arcade':tone(880,1320,.055,v*.55,'square');break;case 'chime':tone(1174,1174,.085,v*.7);tone(1760,1760,.095,v*.5,'sine',.035);break;case 'wood':tone(420,170,.045,v*.9,'triangle');tone(840,300,.028,v*.25);break;case 'soft':tone(900,490,.025,v*.65,'triangle');break;default:tone(1300,850,.065,v);}}
 
 
@@ -443,9 +461,91 @@ function paintBackdrop51(theme,now,fast51,x,w,y,h,laneTop){
  }
  ctx.drawImage(backdrop51,0,0,innerWidth,h);
 }
+let perfBoard52=null,perfKey52='',perfSprites52=[],fpsStart52=0,fpsCount52=0,fpsLast52=0,lowWindows52=0,lastFpsResolution52=1;
+const fpsLabel52=$('fps52');
+function measureFPS52(now,fast){
+ if(!fpsLast52||now-fpsLast52>500||resolution52!==lastFpsResolution52){fpsStart52=now;fpsCount52=0;lowWindows52=0;lastFpsResolution52=resolution52;}
+ fpsLast52=now;fpsCount52++;
+ const elapsed=now-fpsStart52;
+ if(elapsed>=750){
+  const fps=Math.round((fpsCount52-1)*1000/elapsed);
+  fpsLabel52.textContent=fps+' FPS';
+  fpsStart52=now;fpsCount52=1;
+  if(fast&&fps<45&&fps>0)lowWindows52++;else lowWindows52=0;
+  if(fast&&lowWindows52>=2&&resolution52>.6){resolution52=Math.max(.6,resolution52*.82);lowWindows52=0;resize();}
+ }
+}
+function sprite52(theme,k,kind,l,nh,scale){
+ const canvas=document.createElement('canvas'),sw=Math.max(1,l),sh=Math.max(nh*2.5,40);
+ canvas.width=Math.max(1,Math.ceil(sw*scale));canvas.height=Math.max(1,Math.ceil(sh*scale));
+ const g=canvas.getContext('2d'),cx=sw/2,cy=sh/2,col=theme.noteColors[k],ww=Math.max(1,l-8);
+ g.setTransform(canvas.width/sw,0,0,canvas.height/sh,0,0);
+ if(noteSkin!=='theme'){paintSkin(g,noteSkin,cx,cy,ww,nh,k,col,kind);}
+ else{
+  const height=kind==='note'?nh:28,round=['graphic','pixel','blueprint','terminal','steam'].includes(theme.mode)?0:Math.min(9,height*.35);
+  g.fillStyle=kind==='active'?'#fff':kind==='receptor'?theme.lanePressed:col;g.strokeStyle=kind==='receptor'?col:'#ffffffc9';g.lineWidth=1.5;
+  g.beginPath();g.roundRect((sw-ww)/2,cy-height/2,ww,height,round);g.fill();g.stroke();
+  if(kind==='note'&&theme.mode==='poker'){
+   g.fillStyle='#fff5dc';g.fillRect((sw-ww)/2,cy-height/2,ww,height);g.fillStyle=k<2?'#cf4246':'#25373b';g.font='bold '+Math.max(12,nh*.7)+'px monospace';g.textAlign='center';g.textBaseline='middle';g.fillText(suits[k],cx,cy);
+  }else if(kind==='note'){g.fillStyle='#ffffff66';g.fillRect((sw-ww)/2+3,cy-height/2+3,Math.max(1,ww-6),Math.max(2,height*.15));}
+ }
+ return {canvas,sw,sh};
+}
+function paintPerformance52(theme,now,t,v,nh,x,w,l,y,h,mobile){
+ const scale=Math.min(c.width/Math.max(1,w),c.height/Math.max(1,h));
+ const key=[c.width,c.height,w,h,y,nh,blThemeKey,noteSkin,mobile,keys.join(',')].join('|');
+ if(key!==perfKey52||!perfBoard52){
+  perfKey52=key;
+  if(!perfBoard52)perfBoard52=document.createElement('canvas');
+  perfBoard52.width=c.width;perfBoard52.height=c.height;
+  const g=perfBoard52.getContext('2d',{alpha:false});
+  g.setTransform(c.width/w,0,0,c.height/h,0,0);
+  g.fillStyle=theme.gameBottom;g.fillRect(0,0,w,h);
+  for(let k=0;k<4;k++){
+   const xx=k*l;
+   g.fillStyle=k%2?theme.laneOdd:theme.laneEven;g.fillRect(xx+1,0,Math.max(1,l-2),h);
+   g.fillStyle=theme.border;g.fillRect(xx,0,1,h);
+   g.fillStyle=theme.text;g.font='700 '+(mobile?18:20)+'px system-ui';g.textAlign='center';g.fillText(theme.mode==='poker'?suits[k]:(mobile?'●':keyName(keys[k])),xx+l/2,y+49);
+  }
+  g.fillStyle=theme.hitLine;g.fillRect(0,y-1,w,2);
+  perfSprites52=Array.from({length:4},(_,k)=>({note:sprite52(theme,k,'note',l,nh,scale),receptor:sprite52(theme,k,'receptor',l,nh,scale),active:sprite52(theme,k,'active',l,nh,scale)}));
+ }
+ ctx.globalAlpha=1;
+ ctx.drawImage(perfBoard52,x,0,w,h);
+ const draw=(k,yy,kind)=>{const sp=perfSprites52[k][kind];ctx.drawImage(sp.canvas,x+k*l+(l-sp.sw)/2,yy-sp.sh/2,sp.sw,sp.sh);};
+ for(let k=0;k<4;k++){
+  if(held[k]){ctx.fillStyle=colorWithAlpha(theme.noteColors[k],.15);ctx.fillRect(x+k*l+1,0,l-2,h);}
+  draw(k,y,held[k]?'active':'receptor');
+ }
+ function long52(n,holding){
+  const bottom=holding?y:y-(n.t-t)*v,top=y-(n.end-t)*v;
+  if(bottom< -nh||top>h)return;
+  const sy=Math.max(0,Math.min(top,bottom)),ey=Math.min(h,Math.max(top,bottom));
+  if(ey>sy){ctx.fillStyle=colorWithAlpha(theme.noteColors[n.l],holding?.9:.55);ctx.fillRect(x+n.l*l+l*.24,sy,l*.52,ey-sy);}
+  if(top>=-nh&&top<=h)draw(n.l,top,'note');
+  if(holding)draw(n.l,y,'active');
+ }
+ for(const n of activeHolds)if(n&&!n.done)long52(n,true);
+ const limit=t+(y+nh+50)/v;
+ for(let i=idx;i<notes.length;i++){const n=notes[i];if(n.t>limit)break;if(n.end>n.t&&!n.done&&!n.holding)long52(n,false);}
+ for(let i=idx;i<notes.length;i++){
+  const n=notes[i];if(n.t>limit)break;
+  const yy=y-(n.t-t)*v;if(n.done||n.holding||yy>y+110||yy< -nh)continue;
+  draw(n.l,yy,'note');
+ }
+ ctx.textAlign='center';ctx.textBaseline='alphabetic';
+ const center=x+w/2;
+ if(combo>0){ctx.fillStyle=theme.text;ctx.font='900 36px system-ui';ctx.fillText(combo+'x',center,y*.44+11);}
+ if(feedback&&now-feedbackAt<620){
+  ctx.fillStyle=feedback==='HOLD'?theme.accent2:(feedback==='MARVELOUS'?'#fff2a3':theme.judges[feedback])||theme.text;ctx.font='900 26px system-ui';ctx.fillText(feedback,center,y*.44+64);
+  if(feedback!=='HOLD'){ctx.font='700 15px system-ui';const ms=feedbackMs===null?(feedback==='MISS'?'≥150 ms':'— ms'):(feedbackMs>0?'+':'')+feedbackMs+' ms';ctx.fillText(ms,center,y*.44+85);}
+ }
+ if(lead){ctx.fillStyle=theme.text;ctx.font='900 44px system-ui';ctx.fillText(Math.max(0,Math.ceil((startAt-now)/1000))||'GO!',center,y*.32);}
+ if(coach.style.display!=='none')coach.style.display='none';
+}
 frame=function(){
 if(state!=='playing')return;
-const now=performance.now(),theme=blTheme,colors=theme.noteColors,fast51=$('renderQuality51').value!=='high';
+const now=performance.now(),theme=blTheme,colors=theme.noteColors,fast51=$('renderQuality51').value!=='high';measureFPS52(now,fast51);
 if(lead&&now>=startAt){lead=0;audio.play().catch(()=>{state='paused';$('pause').style.display='grid'})}
 let t=time();
 advanceHolds(t);while(idx<notes.length&&notes[idx].t<t-.15){if(!notes[idx].done&&!notes[idx].holding)judge(notes[idx],3);idx++}
@@ -453,7 +553,8 @@ let v=effectiveSpeed(),nh=+$('noteSize').value;
 let {x,w,l,y,h,mobile}=geometry; const cx=innerWidth/2,laneTop=0,laneBottom=h;
 // The background is opaque and covers the full canvas.
 
-paintBackdrop51(theme,now,fast51,x,w,y,h,laneTop);
+if(fast51){paintPerformance52(theme,now,t,v,nh,x,w,l,y,h,mobile);}else{
+paintBackdrop51(theme,now,false,x,w,y,h,laneTop);
 
 
 
@@ -497,6 +598,7 @@ if(now-feedbackAt<620&&feedback){
   ctx.fillStyle=feedback==='HOLD'?theme.accent2:(feedback==='MARVELOUS'?'#fff2a3':theme.judges[feedback])||theme.text; ctx.font='900 28px system-ui'; ctx.strokeStyle=theme.mode==='paper'?colorWithAlpha(theme.bg,.4):colorWithAlpha(theme.bg,.55); ctx.lineWidth=theme.mode==='paper'?4:6; ctx.strokeText(feedback,0,7); ctx.fillText(feedback,0,7); if(feedback!=='HOLD'){const ms=feedbackMs===null?(feedback==='MISS'?(language42==='en'?'≥150 ms · no hit':'≥150 ms · sin pulsar'):'— ms'):(feedbackMs>0?'+':'')+feedbackMs+' ms';ctx.font='750 16px system-ui';ctx.lineWidth=4;ctx.strokeText(ms,0,27);ctx.fillText(ms,0,27);} ctx.restore();
 }
 if(lead){const remain=Math.max(0,Math.ceil((startAt-now)/1000)); ctx.fillStyle=theme.text; ctx.font='900 46px system-ui'; ctx.strokeStyle=colorWithAlpha(theme.bg,.55); ctx.lineWidth=8; ctx.strokeText(remain>0?remain:'GO!',cx,y*.32); ctx.fillText(remain>0?remain:'GO!',cx,y*.32);}
+}
 let total=judges.reduce((a,b)=>a+b,0),acc=((total?points/(total*300):1)*100),score=Math.round(points/(notes.length*300)*1000000);
 const currentHud51=[theme.muted,score,acc.toFixed(2),maxCombo].join('|');
 if(currentHud51!==hudKey51&&(now-hudTime51>=70||hudTime51<0)){hudKey51=currentHud51;hudTime51=now;$('stats').innerHTML='<div style="font-size:12px;color:'+theme.muted+';letter-spacing:.8px">SCORE</div><div style="font-size:24px;font-weight:900">'+score.toLocaleString()+'</div><div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;color:'+theme.muted+';margin-top:3px"><span>ACC</span><span>'+acc.toFixed(2)+'%</span></div><div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;color:'+theme.muted+'"><span>MAX COMBO</span><span>'+maxCombo+'x</span></div>';
@@ -873,7 +975,7 @@ html body #themeButtons .themeBtn .themeMeta { flex:1 0 auto; width:100%; box-si
 <script>
 (()=>{
   const footer=document.getElementById('launcherVersion');
-  if(footer && !footer.textContent.includes('V0.51 WEB')) footer.innerHTML=footer.innerHTML.replace(/V0\.36(?: OPEN)?/,'V0.51 WEB'+(footer.textContent.includes('OPEN')?' OPEN':''));
+  if(footer && !footer.textContent.includes('V0.52 WEB')) footer.innerHTML=footer.innerHTML.replace(/V0\.36(?: OPEN)?/,'V0.52 WEB'+(footer.textContent.includes('OPEN')?' OPEN':''));
   const style=document.createElement('style');
   style.textContent=`
   #oszHelpBtn{margin-left:8px;width:34px;height:34px;border-radius:999px;border:1px solid var(--border);background:var(--btn);color:var(--text);font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.18)}
@@ -1073,4 +1175,9 @@ html[data-render-quality51=performance] .trackSlot{will-change:auto!important}
 html[data-render-quality51=performance] .songArt:after{display:none!important}
 html[data-render-quality51=performance] #trackLibrary .flameOuter34,html[data-render-quality51=performance] #trackLibrary .flameInner34{animation:none!important}
 html[data-render-quality51=performance] #hud #stats{box-shadow:none!important}
+</style><style id="perf52">
+html body #fps52{position:absolute;bottom:8px;right:8px;z-index:3;background:#111b;color:#fff;font:600 11px system-ui;padding:4px 7px;border-radius:6px;pointer-events:none;font-variant-numeric:tabular-nums}
+html[data-render-quality51=performance] #game{background:var(--bg,#10111b)!important}
+html[data-render-quality51=performance] #game>#cv{box-shadow:none!important;filter:none!important}
+html[data-render-quality51=performance] #game #stats{background:var(--panelFlat)!important}
 </style></body></html>
