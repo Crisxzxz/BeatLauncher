@@ -1848,7 +1848,7 @@ function syncAvatar112(publish,keepLocal=false){
  if(currentUser92?.id!==owner)return;
  await rpc92('bl_avatar_save111',{p_avatar:data});
  if(currentUser92?.id!==owner)return;
- if(!keepLocal&&((src&&localLook96.avatar===src)||(!src&&!localLook96.avatar))){delete localLook96.avatarPending112;localLook96.avatarSynced112=!!data;saveLook96();}
+ if(keepLocal){localLook96.avatarSynced112=false;localLook96.avatarPending112=!!localLook96.avatar;saveLook96();}else if((src&&localLook96.avatar===src)||(!src&&!localLook96.avatar)){delete localLook96.avatarPending112;localLook96.avatarSynced112=!!data;saveLook96();}
  avatarStatus111(!!data);};
  const run=avatarQueue112.catch(()=>{}).then(task);avatarQueue112=run;return run;
 }
