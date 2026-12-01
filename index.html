@@ -3248,7 +3248,7 @@ html body #menu #navPages115 #rankDialog65.navPage115::-webkit-scrollbar-button{
 
 /* V1.29: desktop song hero with a dedicated bottom control area. */
 @media(min-width:1000px) and (min-height:580px){
- html body:not(.mobile111)[data-bl-theme] #menu .song .songCopy{align-self:stretch!important;height:100%!important;min-height:0!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;position:relative!important;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+ html body:not(.mobile111)[data-bl-theme] #menu .song .songCopy{align-self:stretch!important;height:100%!important;min-height:0!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;position:relative!important;overflow:auto;scrollbar-width:none;-ms-overflow-style:none}
  html body:not(.mobile111)[data-bl-theme] #menu .song .songCopy>small{flex:none;align-self:flex-start;padding-right:40px}
  html body:not(.mobile111)[data-bl-theme] #menu .song #favoriteSong38{position:absolute!important;top:clamp(15px,2vw,30px)!important;right:clamp(15px,2vw,30px)!important;float:none!important;margin:0!important}
  html body:not(.mobile111)[data-bl-theme] #menu .song .songCopy>h2{flex:none;padding-right:38px}
@@ -3517,4 +3517,5 @@ html body #duelDialog92 .lobbyInfo134{text-align:center}
 html body #duelDialog92 .featureActions92{justify-content:center}
 .sigmaTitle138{background:linear-gradient(125deg,#45151d,#631e29,#321218)!important;color:#ff777f!important;border-color:#e84b5966!important;box-shadow:0 0 10px #e84b5920!important;text-transform:none!important}
 .lobbyPlayer134>.sigmaTitle138{margin:0!important}
+html body #menu .song .songCopy::-webkit-scrollbar{display:none!important;width:0;height:0}
 </style></body></html>
